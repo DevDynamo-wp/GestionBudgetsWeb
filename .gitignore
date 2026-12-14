@@ -14,7 +14,6 @@ x86/
 *.suo
 *.userosscache
 *.sln.docstates
-*.md
 
 # Test results
 [Tt]est[Rr]esults/

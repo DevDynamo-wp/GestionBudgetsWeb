@@ -1,0 +1,46 @@
+@page
+@model CategoriesModel
+@{
+    ViewData["Title"] = "Catégories";
+}
+
+<h1 class="h3 mb-3">Catégories</h1>
+
+@if (TempData["Erreur"] is string erreur)
+{
+    <div class="alert alert-danger">@erreur</div>
+}
+
+<form method="post" class="row g-2 mb-4">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="col-md-4">
+        <input asp-for="Input.Nom" class="form-control" placeholder="Nouvelle catégorie" />
+    </div>
+    <div class="col-md-3">
+        <select asp-for="Input.Type"
+                asp-items="Html.GetEnumSelectList<GestionBudgetsWeb.Models.TypeCategorie>()"
+                class="form-select"></select>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Ajouter</button>
+    </div>
+</form>
+
+@foreach (var categorie in Model.Categories)
+{
+    <form method="post" class="row g-2 mb-2">
+        <input type="hidden" name="id" value="@categorie.Id" />
+        <div class="col-md-4">
+            <input name="nom" value="@categorie.Nom" maxlength="60" class="form-control" />
+        </div>
+        <div class="col-md-2 align-self-center">@categorie.Type</div>
+        <div class="col-auto">
+            <button type="submit" asp-page-handler="Renommer" class="btn btn-outline-secondary">Renommer</button>
+            <button type="submit" asp-page-handler="Supprimer" class="btn btn-outline-danger">Supprimer</button>
+        </div>
+    </form>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

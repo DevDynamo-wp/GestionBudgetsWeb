@@ -14,4 +14,10 @@ public class Categorie
         Nom = nom.Trim();
         Type = type;
     }
+
+    public void Renommer(string nom)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(nom);
+        Nom = nom.Trim();
+    }
 }

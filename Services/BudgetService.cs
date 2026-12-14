@@ -37,6 +37,13 @@ public class BudgetService(AppDbContext context) : IBudgetService
             return null;
 
         var budget = new BudgetMensuel(utilisateurId, dto.Annee, dto.Mois);
+        if (dto.RevenuInitial is decimal revenu)
+        {
+            const int categorieSalaire = -1;
+
+            budget.Operations.Add(new Operation(0, categorieSalaire, revenu,
+                new DateOnly(dto.Annee, dto.Mois, 1), "Revenu du mois"));
+        }
         context.Budgets.Add(budget);
         await context.SaveChangesAsync();
         return budget.Id;

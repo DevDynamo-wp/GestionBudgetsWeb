@@ -1,0 +1,72 @@
+@page "{id:int}"
+@model PlafondsModel
+@{
+    ViewData["Title"] = "Plafonds";
+}
+
+<h1 class="h3 mb-3">Plafonds de <span class="text-capitalize">@Model.Budget.Periode</span></h1>
+
+@if (TempData["Erreur"] is string erreur)
+{
+    <div class="alert alert-danger">@erreur</div>
+}
+
+@if (!Model.Budget.EstCloture)
+{
+    <form method="post" class="row g-2 mb-4">
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <div class="col-md-4">
+            <label asp-for="Input.CategorieId" class="form-label"></label>
+            <select asp-for="Input.CategorieId" asp-items="Model.Categories" class="form-select">
+                <option value="">Choisir…</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label asp-for="Input.MontantPrevu" class="form-label"></label>
+            <input asp-for="Input.MontantPrevu" class="form-control" />
+        </div>
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+        </div>
+    </form>
+}
+
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Catégorie</th>
+                <th class="text-end">Plafond</th>
+                <th class="text-end">Dépensé</th>
+                <th class="text-end">Reste</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model.Plafonds)
+            {
+                <tr class="@(p.Reste < 0 ? "table-danger" : "")">
+                    <td>@p.Categorie</td>
+                    <td class="text-end">@p.Prevu.ToString("N0")</td>
+                    <td class="text-end">@p.Depense.ToString("N0")</td>
+                    <td class="text-end">@p.Reste.ToString("N0")</td>
+                    <td class="text-end">
+                        @if (!Model.Budget.EstCloture)
+                        {
+                            <form method="post" asp-page-handler="Supprimer"
+                                  asp-route-id="@Model.Budget.Id" asp-route-categorieId="@p.CategorieId">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Retirer</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<a asp-page="Details" asp-route-id="@Model.Budget.Id">Retour au budget</a>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

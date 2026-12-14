@@ -17,6 +17,10 @@
         <input asp-for="Input.Annee" class="form-control" />
     </div>
     <div class="col-auto">
+        <label asp-for="Input.RevenuInitial" class="form-label"></label>
+        <input asp-for="Input.RevenuInitial" class="form-control" />
+    </div>
+    <div class="col-auto">
         <button type="submit" class="btn btn-primary">Créer le budget</button>
     </div>
 </form>
@@ -33,8 +37,13 @@ else
             <a class="list-group-item list-group-item-action d-flex justify-content-between"
                asp-page="Details" asp-route-id="@budget.Id">
                 <span class="text-capitalize">@budget.Periode</span>
+                @if (budget.EstCloture)
+                {
+                    <span class="badge text-bg-secondary">Clôturé</span>
+                }
                 <span>Solde : @budget.Solde.ToString("N0") FCFA</span>
             </a>
         }
     </div>
 }
+

@@ -1,0 +1,64 @@
+@page "{id:int}"
+@model BilanModel
+@{
+    ViewData["Title"] = "Bilan";
+    var budget = Model.Bilan.Budget;
+}
+
+<h1 class="h3 mb-3">Bilan de <span class="text-capitalize">@budget.Periode</span></h1>
+
+<ul class="list-group mb-4">
+    <li class="list-group-item">Report : @budget.MontantReporte.ToString("N0") FCFA</li>
+    <li class="list-group-item">Revenus : @budget.Revenus.ToString("N0") FCFA</li>
+    <li class="list-group-item">Dépenses : @budget.Depenses.ToString("N0") FCFA</li>
+    <li class="list-group-item fw-bold">Solde : @budget.Solde.ToString("N0") FCFA</li>
+    @if (Model.Bilan.TauxConsommation is decimal taux)
+    {
+        <li class="list-group-item">Consommation : @taux.ToString("N0") %</li>
+    }
+</ul>
+
+<div class="table-responsive">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Catégorie</th>
+                <th class="text-end">Prévu</th>
+                <th class="text-end">Dépensé</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var ligne in Model.Bilan.Lignes)
+            {
+                <tr class="@(ligne.Depense > ligne.Prevu ? "table-danger" : "")">
+                    <td>@ligne.Categorie</td>
+                    <td class="text-end">@(ligne.Prevu?.ToString("N0") ?? "—")</td>
+                    <td class="text-end">@ligne.Depense.ToString("N0")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@if (budget.EstCloture)
+{
+    <div class="alert alert-secondary">Ce budget est clôturé.</div>
+}
+else
+{
+    <form method="post" class="col-md-5 mb-3">
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <label asp-for="Input.MontantReporte" class="form-label"></label>
+        <input asp-for="Input.MontantReporte" asp-format="{0:0}" class="form-control mb-2" />
+        <button type="submit" class="btn btn-warning"
+                onclick="return confirm('Clôture définitive. Continuer ?')">
+            Clôturer le mois
+        </button>
+    </form>
+}
+
+<a asp-page="Details" asp-route-id="@budget.Id">Retour au budget</a>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

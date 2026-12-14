@@ -14,4 +14,10 @@ public class Plafond
         CategorieId = categorieId;
         MontantPrevu = montantPrevu;
     }
+
+    public void Modifier(decimal montantPrevu)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(montantPrevu);
+        MontantPrevu = montantPrevu;
+    }
 }

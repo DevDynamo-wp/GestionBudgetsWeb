@@ -28,6 +28,14 @@ builder.Services.AddRazorPages(options =>
 
 builder.Services.AddScoped<IBudgetService, BudgetService>();
 builder.Services.AddScoped<IOperationService, OperationService>();
+builder.Services.AddScoped<IPlafondService, PlafondService>();
+builder.Services.AddScoped<IBilanService, BilanService>();
+builder.Services.AddScoped<ICompteService, CompteService>();
+builder.Services.AddScoped<ICategorieService, CategorieService>();
+
+// Un compte désactivé est déconnecté en une minute environ
+builder.Services.Configure<SecurityStampValidatorOptions>(options =>
+    options.ValidationInterval = TimeSpan.FromMinutes(1));
 
 var app = builder.Build();
 

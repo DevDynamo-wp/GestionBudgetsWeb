@@ -27,4 +27,23 @@ public class BudgetMensuel
         Mois = mois;
         MontantReporte = montantReporte;
     }
+
+    public void DefinirReport(decimal montant)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(montant);
+
+        if (Statut == StatutBudget.Cloture)
+            throw new InvalidOperationException("Ce budget est clôturé.");
+
+        MontantReporte = montant;
+    }
+
+    public void Cloturer()
+    {
+        if (Statut == StatutBudget.Cloture)
+            throw new InvalidOperationException("Ce budget est déjà clôturé.");
+
+        Statut = StatutBudget.Cloture;
+        DateCloture = DateTime.UtcNow;
+    }
 }

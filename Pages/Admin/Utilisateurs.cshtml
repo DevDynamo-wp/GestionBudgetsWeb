@@ -1,0 +1,42 @@
+@page
+@model UtilisateursModel
+@{
+    ViewData["Title"] = "Comptes";
+}
+
+<h1 class="h3 mb-3">Comptes utilisateurs</h1>
+
+@if (TempData["Erreur"] is string erreur)
+{
+    <div class="alert alert-danger">@erreur</div>
+}
+
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead>
+            <tr><th>Nom</th><th>Email</th><th>État</th><th></th></tr>
+        </thead>
+        <tbody>
+            @foreach (var compte in Model.Comptes)
+            {
+                <tr>
+                    <td>@(compte.Nom == "" ? "—" : compte.Nom)</td>
+                    <td>@compte.Email</td>
+                    <td>@(compte.EstActif ? "Actif" : "Désactivé")</td>
+                    <td class="text-end">
+                        @if (!compte.EstAdmin)
+                        {
+                            <form method="post">
+                                <input type="hidden" name="id" value="@compte.Id" />
+                                <input type="hidden" name="actif" value="@(compte.EstActif ? "false" : "true")" />
+                                <button type="submit" class="btn btn-sm btn-outline-secondary">
+                                    @(compte.EstActif ? "Désactiver" : "Réactiver")
+                                </button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

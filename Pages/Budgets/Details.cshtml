@@ -17,6 +17,12 @@
     <dd class="col-sm-9 fw-bold">@Model.Budget.Solde.ToString("N0") FCFA</dd>
 </dl>
 
+<a class="btn btn-outline-primary" asp-page="Plafonds" asp-route-id="@Model.Budget.Id">
+    Gérer les plafonds
+</a>
+
+<a class="btn btn-outline-success" asp-page="Bilan" asp-route-id="@Model.Budget.Id">Bilan</a>
+
 @if (TempData["Erreur"] is string erreur)
 {
     <div class="alert alert-danger">@erreur</div>

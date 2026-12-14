@@ -1,0 +1,17 @@
+@page "{id:int}/{operationId:int}"
+@model ModifierOperationModel
+@{
+    ViewData["Title"] = "Modifier l'opération";
+}
+
+<h1 class="h3 mb-3">Modifier l'opération</h1>
+
+<form method="post">
+    <partial name="_ChampsOperation" model="Model" />
+    <button type="submit" class="btn btn-primary">Enregistrer</button>
+    <a class="btn btn-link" asp-page="Details" asp-route-id="@RouteData.Values["id"]">Annuler</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

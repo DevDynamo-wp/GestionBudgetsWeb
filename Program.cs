@@ -2,6 +2,7 @@ using GestionBudgetsWeb.Data;
 using GestionBudgetsWeb.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using GestionBudgetsWeb.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -24,6 +25,9 @@ builder.Services.AddRazorPages(options =>
     options.Conventions.AuthorizeFolder("/Budgets");
     options.Conventions.AuthorizeFolder("/Admin", "Admin");
 });
+
+builder.Services.AddScoped<IBudgetService, BudgetService>();
+builder.Services.AddScoped<IOperationService, OperationService>();
 
 var app = builder.Build();
 

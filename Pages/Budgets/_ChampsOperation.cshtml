@@ -1,0 +1,28 @@
+@model IFormulaireOperation
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<div class="row g-2 mb-3">
+    <div class="col-md-3">
+        <label asp-for="Input.CategorieId" class="form-label"></label>
+        <select asp-for="Input.CategorieId" asp-items="Model.Categories" class="form-select">
+            <option value="">Choisir…</option>
+        </select>
+        <span asp-validation-for="Input.CategorieId" class="text-danger"></span>
+    </div>
+    <div class="col-md-2">
+        <label asp-for="Input.Montant" class="form-label"></label>
+        <input asp-for="Input.Montant" asp-format="{0:0}" class="form-control" />
+        <span asp-validation-for="Input.Montant" class="text-danger"></span>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="Input.DateOperation" class="form-label"></label>
+        <input asp-for="Input.DateOperation" type="date" class="form-control" />
+        <span asp-validation-for="Input.DateOperation" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Input.Libelle" class="form-label"></label>
+        <input asp-for="Input.Libelle" class="form-control" />
+        <span asp-validation-for="Input.Libelle" class="text-danger"></span>
+    </div>
+</div>

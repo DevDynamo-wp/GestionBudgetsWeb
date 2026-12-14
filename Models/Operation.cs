@@ -21,4 +21,15 @@ public class Operation
         DateOperation = dateOperation;
         Libelle = libelle.Trim();
     }
+
+    public void Modifier(int categorieId, decimal montant, DateOnly dateOperation, string libelle)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(montant);
+        ArgumentException.ThrowIfNullOrWhiteSpace(libelle);
+
+        CategorieId = categorieId;
+        Montant = montant;
+        DateOperation = dateOperation;
+        Libelle = libelle.Trim();
+    }
 }

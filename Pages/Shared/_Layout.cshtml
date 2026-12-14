@@ -26,16 +26,16 @@
                         @if (User.Identity?.IsAuthenticated == true)
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-page="/Budgets/Index">Mes budgets</a>
+                                <a class="nav-link text-dark" asp-area="" asp-page="/Budgets/Index">Mes budgets</a>
                             </li>
                         }
                         @if (User.IsInRole("Admin"))
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-page="/Admin/Utilisateurs">Comptes</a>
+                                <a class="nav-link text-dark" asp-area="" asp-page="/Admin/Utilisateurs">Comptes</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-page="/Admin/Categories">Catégories</a>
+                                <a class="nav-link text-dark" asp-area="" asp-page="/Admin/Categories">Catégories</a>
                             </li>
                         }
                         <li class="nav-item">

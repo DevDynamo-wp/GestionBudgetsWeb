@@ -1,0 +1,28 @@
+@page
+@model LoginModel
+@{
+    ViewData["Title"] = "Connexion";
+}
+
+<h1 class="h3 mb-3">Connexion</h1>
+
+<form method="post" class="col-md-5">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Input.Email" class="form-label"></label>
+        <input asp-for="Input.Email" class="form-control" autocomplete="username" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Input.MotDePasse" class="form-label"></label>
+        <input asp-for="Input.MotDePasse" class="form-control" autocomplete="current-password" />
+    </div>
+    <div class="form-check mb-3">
+        <input asp-for="Input.SeSouvenir" class="form-check-input" />
+        <label asp-for="Input.SeSouvenir" class="form-check-label"></label>
+    </div>
+    <button type="submit" class="btn btn-primary">Se connecter</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

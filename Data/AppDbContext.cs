@@ -12,6 +12,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
     public DbSet<BudgetMensuel> Budgets => Set<BudgetMensuel>();
     public DbSet<Plafond> Plafonds => Set<Plafond>();
     public DbSet<Operation> Operations => Set<Operation>();
+    public DbSet<Objectif> Objectifs => Set<Objectif>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -57,6 +58,14 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
             e.HasOne(o => o.Categorie).WithMany()
                 .HasForeignKey(o => o.CategorieId).OnDelete(DeleteBehavior.Restrict);
             e.HasOne<BudgetMensuel>().WithMany(b => b.Operations).HasForeignKey(o => o.BudgetId);
+        });
+
+        // dans OnModelCreating, après les autres Entity<...>
+        builder.Entity<Objectif>(e =>
+        {
+            e.Property(o => o.Nom).HasMaxLength(100);
+            e.Property(o => o.MontantCible).HasPrecision(12, 2);
+            e.HasOne<Utilisateur>().WithMany().HasForeignKey(o => o.UtilisateurId);
         });
     }
 }

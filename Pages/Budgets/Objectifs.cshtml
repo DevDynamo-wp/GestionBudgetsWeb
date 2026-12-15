@@ -1,0 +1,54 @@
+@page
+@model ObjectifsModel
+@{
+    ViewData["Title"] = "Objectifs";
+}
+
+<h1 class="h3 mb-3">Mes objectifs</h1>
+
+@if (TempData["Erreur"] is string erreur)
+{
+    <div class="alert alert-danger">@erreur</div>
+}
+
+<form method="post" class="mb-4">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Input.Nom" class="form-label"></label>
+        <input asp-for="Input.Nom" class="form-control" />
+        <span asp-validation-for="Input.Nom" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.MontantCible" class="form-label"></label>
+        <input asp-for="Input.MontantCible" class="form-control" />
+        <span asp-validation-for="Input.MontantCible" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Ajouter</button>
+</form>
+
+<table class="table align-middle">
+    <thead>
+        <tr><th>Nom</th><th class="text-end">Montant cible</th><th></th></tr>
+    </thead>
+    <tbody>
+        @foreach (var o in Model.Liste)
+        {
+            <tr>
+                <td>@o.Nom</td>
+                <td class="text-end">@o.MontantCible.ToString("N0") FCFA</td>
+                <td class="text-end">
+                    <form method="post" asp-page-handler="Supprimer" asp-route-id="@o.Id">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Supprimer</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

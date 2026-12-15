@@ -117,6 +117,34 @@ namespace GestionBudgetsWeb.Migrations
                         });
                 });
 
+            modelBuilder.Entity("GestionBudgetsWeb.Models.Objectif", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("MontantCible")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)");
+
+                    b.Property<string>("Nom")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("UtilisateurId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UtilisateurId");
+
+                    b.ToTable("Objectifs");
+                });
+
             modelBuilder.Entity("GestionBudgetsWeb.Models.Operation", b =>
                 {
                     b.Property<int>("Id")
@@ -380,6 +408,15 @@ namespace GestionBudgetsWeb.Migrations
                 });
 
             modelBuilder.Entity("GestionBudgetsWeb.Models.BudgetMensuel", b =>
+                {
+                    b.HasOne("GestionBudgetsWeb.Models.Utilisateur", null)
+                        .WithMany()
+                        .HasForeignKey("UtilisateurId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("GestionBudgetsWeb.Models.Objectif", b =>
                 {
                     b.HasOne("GestionBudgetsWeb.Models.Utilisateur", null)
                         .WithMany()

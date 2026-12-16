@@ -6,22 +6,17 @@
 
 <h1 class="h3 mb-3 text-capitalize">@Model.Budget.Periode</h1>
 
-<dl class="row">
-    <dt class="col-sm-3">Report</dt>
-    <dd class="col-sm-9">@Model.Budget.MontantReporte.ToString("N0") FCFA</dd>
-    <dt class="col-sm-3">Revenus</dt>
-    <dd class="col-sm-9">@Model.Budget.Revenus.ToString("N0") FCFA</dd>
-    <dt class="col-sm-3">Dépenses</dt>
-    <dd class="col-sm-9">@Model.Budget.Depenses.ToString("N0") FCFA</dd>
-    <dt class="col-sm-3">Solde</dt>
-    <dd class="col-sm-9 fw-bold">@Model.Budget.Solde.ToString("N0") FCFA</dd>
+<dl class="ledger">
+    <div><dt>Report</dt><dd>@Model.Budget.MontantReporte.ToString("N0") FCFA</dd></div>
+    <div><dt>Revenus</dt><dd>@Model.Budget.Revenus.ToString("N0") FCFA</dd></div>
+    <div><dt>Dépenses</dt><dd>@Model.Budget.Depenses.ToString("N0") FCFA</dd></div>
+    <div class="total"><dt>Solde</dt><dd>@Model.Budget.Solde.ToString("N0") FCFA</dd></div>
 </dl>
 
-<a class="btn btn-outline-primary" asp-page="Plafonds" asp-route-id="@Model.Budget.Id">
-    Gérer les plafonds
-</a>
-
-<a class="btn btn-outline-success" asp-page="Bilan" asp-route-id="@Model.Budget.Id">Bilan</a>
+<div class="d-flex flex-wrap gap-2 mb-4">
+    <a class="btn btn-outline-secondary" asp-page="Plafonds" asp-route-id="@Model.Budget.Id">Gérer les plafonds</a>
+    <a class="btn btn-outline-secondary" asp-page="Bilan" asp-route-id="@Model.Budget.Id">Bilan</a>
+</div>
 
 @if (TempData["Erreur"] is string erreur)
 {

@@ -4,14 +4,22 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - GestionBudgetsWeb</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/GestionBudgetsWeb.styles.css" asp-append-version="true" />
 </head>
 <body>
+    @{
+        var pageCourante = ViewContext.RouteData.Values["page"]?.ToString() ?? "";
+        var estObjectifs = pageCourante == "/Budgets/Objectifs";
+        var estBudgets = pageCourante.StartsWith("/Budgets") && !estObjectifs;
+    }
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm app-nav">
             <div class="container">
                 <a class="navbar-brand" asp-area="" asp-page="/Index">GestionBudgetsWeb</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
@@ -21,30 +29,30 @@
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Index">Tableau de bord</a>
+                            <a class="nav-link @(pageCourante == "/Index" ? "active" : "")" asp-area="" asp-page="/Index">Tableau de bord</a>
                         </li>
                         @if (User.Identity?.IsAuthenticated == true)
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-page="/Budgets/Index">Mes budgets</a>
+                                <a class="nav-link @(estBudgets ? "active" : "")" asp-area="" asp-page="/Budgets/Index">Mes budgets</a>
                             </li>
 
                             <li class="nav-item">
-                                <a class="nav-link" asp-area="" asp-page="/Budgets/Objectifs">Objectifs</a>
+                                <a class="nav-link @(estObjectifs ? "active" : "")" asp-area="" asp-page="/Budgets/Objectifs">Objectifs</a>
                             </li>
                         }
-                        
+
                         @if (User.IsInRole("Admin"))
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-page="/Admin/Utilisateurs">Comptes</a>
+                                <a class="nav-link @(pageCourante == "/Admin/Utilisateurs" ? "active" : "")" asp-area="" asp-page="/Admin/Utilisateurs">Comptes</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-page="/Admin/Categories">Catégories</a>
+                                <a class="nav-link @(pageCourante == "/Admin/Categories" ? "active" : "")" asp-area="" asp-page="/Admin/Categories">Catégories</a>
                             </li>
                         }
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Privacy">Privacy</a>
+                            <a class="nav-link @(pageCourante == "/Privacy" ? "active" : "")" asp-area="" asp-page="/Privacy">Confidentialité</a>
                         </li>
                     </ul>
                     <partial name="_LoginPartial" />
@@ -58,9 +66,9 @@
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
+    <footer class="footer">
         <div class="container">
-            &copy; 2026 - GestionBudgetsWeb - <a asp-area="" asp-page="/Privacy">Privacy</a>
+            &copy; 2026 · GestionBudgetsWeb · <a asp-area="" asp-page="/Privacy">Confidentialité</a>
         </div>
     </footer>
 

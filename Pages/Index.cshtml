@@ -9,11 +9,37 @@
 
 @if (!Model.EstConnecte)
 {
-    <div class="text-center py-5">
-        <h1 class="display-5">Gère ton budget, mois par mois</h1>
-        <p class="lead text-muted">Suis tes revenus, tes dépenses et tes plafonds par catégorie.</p>
-        <a class="btn btn-primary me-2" asp-area="Identity" asp-page="/Account/Register">Créer un compte</a>
-        <a class="btn btn-outline-primary" asp-area="Identity" asp-page="/Account/Login">Connexion</a>
+    <div class="row align-items-center g-5 py-4 py-lg-5">
+        <div class="col-lg-6">
+            <h1 class="hero-title">Gère ton budget, mois par mois</h1>
+            <p class="hero-lead mt-3 mb-4">Suis tes revenus, tes dépenses et tes plafonds par catégorie</p>
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-primary" asp-area="Identity" asp-page="/Account/Register">Créer un compte</a>
+                <a class="btn btn-outline-secondary" asp-area="Identity" asp-page="/Account/Login">Connexion</a>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="preview" aria-hidden="true">
+                <div class="d-flex justify-content-between">
+                    <span class="stat-label">Solde</span>
+                    <span class="stat-label">Exemple</span>
+                </div>
+                <div class="stat-figure text-primary">184 500 <span class="unit">FCFA</span></div>
+
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between small"><span>Alimentation</span><span class="text-muted">62 000 / 80 000</span></div>
+                    <div class="progress"><div class="progress-bar bg-success" style="width: 77%"></div></div>
+                </div>
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between small"><span>Transport</span><span class="text-muted">22 000 / 25 000</span></div>
+                    <div class="progress"><div class="progress-bar bg-warning" style="width: 88%"></div></div>
+                </div>
+                <div>
+                    <div class="d-flex justify-content-between small"><span>Loisirs</span><span class="text-muted">31 000 / 30 000</span></div>
+                    <div class="progress"><div class="progress-bar bg-danger" style="width: 100%"></div></div>
+                </div>
+            </div>
+        </div>
     </div>
 }
 else
@@ -40,45 +66,56 @@ else
         {
             ("Report", b.MontantReporte, ""),
             ("Revenus", b.Revenus, "text-success"),
-            ("Dépenses", b.Depenses, "text-danger"),
-            ("Solde", b.Solde, b.Solde < 0 ? "text-danger" : "text-primary")
+            ("Dépenses", b.Depenses, "text-danger")
         };
 
-        <div class="row g-3 mb-3">
-            @foreach (var (label, valeur, css) in kpis)
-            {
-                <div class="col-6 col-lg-3">
-                    <div class="card h-100">
-                        <div class="card-body">
-                            <div class="text-muted small">@label</div>
-                            <div class="fs-5 fw-semibold @css">@valeur.ToString("N0") FCFA</div>
+        <div class="row g-3 mb-4">
+            <div class="col-lg-6">
+                <div class="card h-100 solde-card">
+                    <div class="card-body">
+                        <div class="stat-label">Solde</div>
+                        <div class="stat-figure @(b.Solde < 0 ? "text-danger" : "text-primary")">
+                            @b.Solde.ToString("N0") <span class="unit">FCFA</span>
                         </div>
+
+                        @if (Model.TauxConsommation is decimal taux)
+                        {
+                            var pct = (int)Math.Min(100, taux);
+                            var couleur = taux >= 100 ? "bg-danger" : taux >= 80 ? "bg-warning" : "bg-success";
+                            <div class="d-flex justify-content-between small text-muted mb-2">
+                                <span>Argent disponible dépensé</span>
+                                <span>@taux.ToString("N0") %</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar @couleur" style="width: @pct%"></div>
+                            </div>
+                        }
                     </div>
                 </div>
-            }
-        </div>
-
-        @if (Model.TauxConsommation is decimal taux)
-        {
-            var pct = (int)Math.Min(100, taux);
-            var couleur = taux >= 100 ? "bg-danger" : taux >= 80 ? "bg-warning" : "bg-success";
-            <div class="mb-4">
-                <div class="d-flex justify-content-between small text-muted mb-1">
-                    <span>Argent disponible dépensé</span>
-                    <span>@taux.ToString("N0") %</span>
-                </div>
-                <div class="progress" style="height: 10px;">
-                    <div class="progress-bar @couleur" style="width: @pct%"></div>
+            </div>
+            <div class="col-lg-6">
+                <div class="row g-3 h-100">
+                    @foreach (var (label, valeur, css) in kpis)
+                    {
+                        <div class="col-12 col-sm-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="stat-label">@label</div>
+                                    <div class="stat-figure @css">@valeur.ToString("N0") <span class="unit">FCFA</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    }
                 </div>
             </div>
-        }
+        </div>
 
         <div class="d-flex flex-wrap gap-2 mb-4">
             <a class="btn btn-primary" asp-page="/Budgets/Details" asp-route-id="@b.Id">
                 @(b.EstCloture ? "Voir le budget" : "Ajouter une opération")
             </a>
-            <a class="btn btn-outline-primary" asp-page="/Budgets/Plafonds" asp-route-id="@b.Id">Plafonds</a>
-            <a class="btn btn-outline-success" asp-page="/Budgets/Bilan" asp-route-id="@b.Id">Bilan</a>
+            <a class="btn btn-outline-secondary" asp-page="/Budgets/Plafonds" asp-route-id="@b.Id">Plafonds</a>
+            <a class="btn btn-outline-secondary" asp-page="/Budgets/Bilan" asp-route-id="@b.Id">Bilan</a>
             @if (b.EstCloture)
             {
                 <span class="badge text-bg-secondary align-self-center">Clôturé</span>
@@ -103,7 +140,7 @@ else
                                     <span>@p.Categorie</span>
                                     <span class="text-muted">@p.Depense.ToString("N0") / @p.Prevu.ToString("N0")</span>
                                 </div>
-                                <div class="progress" style="height: 8px;">
+                                <div class="progress" >
                                     <div class="progress-bar @barre" style="width: @((int)Math.Min(100, ratio))%"></div>
                                 </div>
                             </div>
@@ -184,11 +221,11 @@ else
 
     @if (User.IsInRole("Admin"))
     {
-        <div class="card border-dark">
+        <div class="card">
             <div class="card-header">Administration</div>
             <div class="card-body d-flex gap-2">
-                <a class="btn btn-outline-dark" asp-page="/Admin/Utilisateurs">Comptes</a>
-                <a class="btn btn-outline-dark" asp-page="/Admin/Categories">Catégories</a>
+                <a class="btn btn-outline-secondary" asp-page="/Admin/Utilisateurs">Comptes</a>
+                <a class="btn btn-outline-secondary" asp-page="/Admin/Categories">Catégories</a>
             </div>
         </div>
     }
